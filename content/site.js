@@ -36,7 +36,7 @@ const SITE = {
   home: {
     banner: "img/about/workshop.jpg",   /* bakgrunnsbildet i toppbanneret */
     statement: "GEORG<br>FERDINAND<br>NILSEN",
-    intro: "Industrial design student at AHO in Oslo, with focus on honest construction. It starts with the insight, understanding what actually needs to be solved. What interests me most is designing the interactions, the ritual to the product, an interactive detail that is well thought through but never compromises the strength and durability of the piece.",
+    intro: "Industrial design student at AHO in Oslo, with focus on honest construction. It starts with the insight, understanding what actually needs to be solved.<br><br>What interests me most is designing the interactions, the ritual to the product, an interactive detail that is well thought through but never compromises the strength and durability of the piece.",
     workLabel: "Selected work",
     workYears: "2024 — 2026",
     availability: ""   /* liten linje under introen — tom = skjult */
@@ -141,7 +141,7 @@ const SITE = {
       year: "2024",
       category: "Furniture",
       cover: { src: "img/tilt/00-cover.jpg", alt: "Tilt, krakk i eik" },
-      rowBg: "img/tilt/04-seat.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
+      rowBg: "img/tilt/03-joint.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
       meta: [
         ["Type",          "Stool"],
         ["My Role",       "Concept, construction, prototyping"],
@@ -181,48 +181,6 @@ const SITE = {
         { src: "img/tilt/proc-10.jpg", alt: "Merking av kurve med gradskive" },
         { src: "img/tilt/proc-11.jpg", alt: "Merking, nærbilde" }
       ]
-    },
-
-    {
-      slug: "fokus",
-      title: "Fokus",
-      tagline: "A desk lamp built around a single movement, a flat head that tilts to put the light exactly where you need it.",
-      year: "2024",
-      category: "Lighting",
-      cover: { src: "img/fokus/00-cover.jpg", alt: "Fokus, skrivebordslampe" },
-      meta: [
-        ["Type",          "Desk lamp"],
-        ["My Role",       "Concept, CMF, prototyping"],
-        ["Collaboration", "Glamox"],
-        ["Assignment",    "Course project, AHO"],
-        ["Year",          "2024"]
-      ],
-      intro: "A desk lamp really only has to do two things well: put light where you are working, and stay where you put it. Fokus does both with one hinge, one arm and one weighted base.",
-      blocks: [
-        { type: "image", src: "img/fokus/01-hero.jpg", alt: "Fokus på et skrivebord",
-          caption: "Fokus. The head rotates on a single cylindrical hinge." },
-
-        { type: "text", heading: "One movement",
-          body: "Most adjustable lamps pay for their flexibility with joints, springs and knobs. Parts that loosen over time and collect dust. Here the whole adjustment is one rotation. The flat head turns on the cylinder at the top of the arm, from throwing light down onto the desk to washing it up the wall." },
-
-        { type: "image", src: "img/fokus/02-colours.jpg", alt: "Fokus i fem farger",
-          caption: "The same geometry across five colourways." },
-
-        { type: "text", heading: "Reading the form",
-          body: "The head is a folded plane rather than a shade, so the lamp reads as a line from the side and almost disappears head-on. Keeping the geometry that simple is what lets the colour do the work. The shape stays calm whether it is white or bright red." },
-
-        { type: "duo", images: [
-          { src: "img/fokus/03-proto.jpg", alt: "Prototype av Fokus", caption: "Painted prototype, built to check proportions at full scale." },
-          { src: "img/fokus/04-side.jpg",  alt: "Fokus sett fra siden", caption: "Slider and touch controls sit flush in the base." }
-        ]},
-
-        { type: "text", heading: "Controls",
-          body: "Brightness and colour temperature are the only two things you adjust, so they are the only two things on the base: a slider and two marks, set into the surface rather than added on top of it." }
-      ],
-
-      /* process: [ { src: "img/fokus/proc-01.jpg", alt: "" }, ... ]
-         Ta bort kommentaren og legg til bilder når du har dem.
-         Fram til da vises 10 tomme felt nederst på siden. */
     },
 
     {
@@ -297,8 +255,8 @@ const SITE = {
       rowBg: "img/mylo/05-seat.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
       meta: [
         ["Type",          "Concept vehicle, shared mobility"],
-        ["My Role",       "Concept, exterior and interior design"],
-        ["Collaboration", "Solo project"],
+        ["My Role",       "Interior design"],
+        ["Collaboration", "Elise Bjørvik and Andreas Lanesjord"],
         ["Assignment",    "Master project with Ruter, AHO"],
         ["Year",          "2026"]
       ],
@@ -329,6 +287,48 @@ const SITE = {
       ],
 
       /* process: [ { src: "img/mylo/proc-01.jpg", alt: "" }, ... ]
+         Ta bort kommentaren og legg til bilder når du har dem.
+         Fram til da vises 10 tomme felt nederst på siden. */
+    },
+
+    {
+      slug: "fokus",
+      title: "Fokus",
+      tagline: "A desk lamp built around a single movement, a flat head that tilts to put the light exactly where you need it.",
+      year: "2024",
+      category: "Lighting",
+      cover: { src: "img/fokus/00-cover.jpg", alt: "Fokus, skrivebordslampe" },
+      meta: [
+        ["Type",          "Desk lamp"],
+        ["My Role",       "Concept, CMF, prototyping"],
+        ["Collaboration", "Glamox"],
+        ["Assignment",    "Course project, AHO"],
+        ["Year",          "2024"]
+      ],
+      intro: "A desk lamp really only has to do two things well: put light where you are working, and stay where you put it. Fokus does both with one hinge, one arm and one weighted base.",
+      blocks: [
+        { type: "image", src: "img/fokus/01-hero.jpg", alt: "Fokus på et skrivebord",
+          caption: "Fokus. The head rotates on a single cylindrical hinge." },
+
+        { type: "text", heading: "One movement",
+          body: "Most adjustable lamps pay for their flexibility with joints, springs and knobs. Parts that loosen over time and collect dust. Here the whole adjustment is one rotation. The flat head turns on the cylinder at the top of the arm, from throwing light down onto the desk to washing it up the wall." },
+
+        { type: "image", src: "img/fokus/02-colours.jpg", alt: "Fokus i fem farger",
+          caption: "The same geometry across five colourways." },
+
+        { type: "text", heading: "Reading the form",
+          body: "The head is a folded plane rather than a shade, so the lamp reads as a line from the side and almost disappears head-on. Keeping the geometry that simple is what lets the colour do the work. The shape stays calm whether it is white or bright red." },
+
+        { type: "duo", images: [
+          { src: "img/fokus/03-proto.jpg", alt: "Prototype av Fokus", caption: "Painted prototype, built to check proportions at full scale." },
+          { src: "img/fokus/04-side.jpg",  alt: "Fokus sett fra siden", caption: "Slider and touch controls sit flush in the base." }
+        ]},
+
+        { type: "text", heading: "Controls",
+          body: "Brightness and colour temperature are the only two things you adjust, so they are the only two things on the base: a slider and two marks, set into the surface rather than added on top of it." }
+      ],
+
+      /* process: [ { src: "img/fokus/proc-01.jpg", alt: "" }, ... ]
          Ta bort kommentaren og legg til bilder når du har dem.
          Fram til da vises 10 tomme felt nederst på siden. */
     }
