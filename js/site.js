@@ -34,7 +34,7 @@
   function mountHeader() {
     var nav = [
       { href: "index.html", label: "Work",  page: "home" },
-      { href: "about.html", label: "About", page: "about" }
+      { href: "about.html", label: "About me", page: "about" }
     ].map(function (n) {
       return '<a href="' + n.href + '"' + (n.page === page ? ' aria-current="page"' : '') + '>' + n.label + '</a>';
     }).join("");
@@ -99,7 +99,7 @@
       return (
         '<a class="row" href="' + p.slug + '.html">' +
           '<span class="row__bg" aria-hidden="true">' +
-            '<img src="' + p.cover.src + '" alt="" loading="lazy" decoding="async">' +
+            '<img src="' + (p.rowBg || p.cover.src) + '" alt="" loading="lazy" decoding="async">' +
           '</span>' +
           '<span class="row__idx">' + num(i) + '</span>' +
           '<span class="row__title">' + p.title + '</span>' +
@@ -120,11 +120,15 @@
     }).join("");
 
     document.getElementById("main").innerHTML =
-      '<section class="wrap hero">' +
-        '<h1 class="hero__statement">' + S.home.statement + '</h1>' +
-        '<div class="hero__aside">' +
-          '<p class="hero__intro">' + S.home.intro + '</p>' +
-          (S.home.availability ? '<p class="hero__where label">' + S.home.availability + '</p>' : '') +
+      '<section class="hero-banner">' +
+        '<div class="hero-banner__bg"><img src="' + S.home.banner + '" alt="" loading="eager" fetchpriority="high" decoding="async" class="fade-img"></div>' +
+        '<div class="hero-banner__scrim" aria-hidden="true"></div>' +
+        '<div class="wrap hero">' +
+          '<h1 class="hero__statement">' + S.home.statement + '</h1>' +
+          '<div class="hero__aside">' +
+            '<p class="hero__intro">' + S.home.intro + '</p>' +
+            (S.home.availability ? '<p class="hero__where label">' + S.home.availability + '</p>' : '') +
+          '</div>' +
         '</div>' +
       '</section>' +
 
@@ -133,11 +137,11 @@
           '<p class="label">' + S.home.workLabel + ' <span style="color:var(--line-strong)">/</span> ' + S.home.workYears + '</p>' +
           '<div class="work__views">' +
             '<button type="button" data-view="list" aria-pressed="false">Index</button>' +
-            '<button type="button" data-view="grid" aria-pressed="true">Grid</button>' +
+            '<button type="button" data-view="grid" aria-pressed="false">Grid</button>' +
           '</div>' +
         '</div>' +
         '<div class="list" id="view-list" hidden>' + rows + '</div>' +
-        '<div class="grid" id="view-grid">' + cards + '</div>' +
+        '<div class="grid" id="view-grid" hidden>' + cards + '</div>' +
       '</section>';
 
     /* view toggle ------------------------------------------------------ */
@@ -145,15 +149,21 @@
     var grid = document.getElementById("view-grid");
     var btns = document.querySelectorAll("[data-view]");
 
-    function setView(v) {
+    function setView(v, persist) {
       list.hidden = v !== "list";
       grid.hidden = v !== "grid";
       btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.view === v)); });
-      try { localStorage.setItem("gfn-view", v); } catch (e) {}
+      if (persist) { try { localStorage.setItem("gfn-view", v); } catch (e) {} }
     }
-    btns.forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.view); }); });
-    try { if (localStorage.getItem("gfn-view") === "list") setView("list"); } catch (e) {}
+    btns.forEach(function (b) { b.addEventListener("click", function () { setView(b.dataset.view, true); }); });
 
+    /* default: Index everywhere. Only a view the visitor has actually
+       clicked gets remembered — the computed default is never written to
+       storage. */
+    var storedView = null;
+    try { storedView = localStorage.getItem("gfn-view"); } catch (e) {}
+    var initialView = (storedView === "list" || storedView === "grid") ? storedView : "list";
+    setView(initialView, false);
   }
 
 
@@ -161,7 +171,7 @@
   var TONES = ["#F7F5F0", "#F2EFE8", "#F6F3ED", "#EFEBE3", "#F8F6F1", "#F1EEE6"];
 
   function stripHTML(list) {
-    var one = list.map(function (it, i) {
+    var items = list.map(function (it, i) {
       if (it.empty) {
         return '<button class="strip__item is-empty" type="button" data-i="' + i +
                '" aria-label="Process image ' + (i + 1) + '" style="background:' +
@@ -172,17 +182,39 @@
              '</button>';
     }).join("");
     return '<section class="wrap"><p class="label strip__label">' + (S.processLabel || "Process") + '</p></section>' +
-           '<div class="strip"><div class="strip__track">' + one + one + '</div></div>';
+           '<div class="wrap strip-wrap">' +
+             '<button class="strip__nav strip__nav--prev" type="button" aria-label="Scroll left">←</button>' +
+             '<div class="strip"><div class="strip__track">' + items + '</div></div>' +
+             '<button class="strip__nav strip__nav--next" type="button" aria-label="Scroll right">→</button>' +
+           '</div>';
   }
 
   function wireStrip(root, list) {
     var strip = root.querySelector(".strip");
     if (!strip) return;
 
-    /* constant scroll speed regardless of how many images there are */
+    var wrap = root.querySelector(".strip-wrap");
     var track = strip.querySelector(".strip__track");
-    var half = track.scrollWidth / 2;
-    if (half > 0) track.style.animationDuration = Math.round(half / 34) + "s";
+    var prevBtn = wrap.querySelector(".strip__nav--prev");
+    var nextBtn = wrap.querySelector(".strip__nav--next");
+
+    /* statisk bånd — bla med finger/touchpad, eller pilene under */
+    function updateNav() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      var fits = max <= 1;
+      wrap.classList.toggle("strip-wrap--no-nav", fits);
+      if (fits) return;
+      prevBtn.disabled = strip.scrollLeft <= 1;
+      nextBtn.disabled = strip.scrollLeft >= max - 1;
+    }
+    function scrollByPage(dir) {
+      strip.scrollBy({ left: dir * strip.clientWidth * 0.85, behavior: "smooth" });
+    }
+    prevBtn.addEventListener("click", function () { scrollByPage(-1); });
+    nextBtn.addEventListener("click", function () { scrollByPage(1); });
+    strip.addEventListener("scroll", updateNav, { passive: true });
+    addEventListener("resize", updateNav);
+    updateNav();
 
     /* one lightbox for the page */
     var lb = el(
@@ -250,6 +282,12 @@
       if (b.type === "duo") {
         return '<div class="duo">' + b.images.map(function (im) { return shot(im); }).join("") + '</div>';
       }
+      if (b.type === "split") {
+        return '<div class="split">' +
+          '<div class="block-text"><h2>' + b.heading + '</h2><p>' + b.body + '</p></div>' +
+          shot(b.image) +
+        '</div>';
+      }
       return shot(b, { eager: bi === 0, reveal: bi !== 0 });
     }).join("");
 
@@ -288,18 +326,38 @@
   }
 
   /* --------------------------------------------------------------- about -- */
+  function renderAboutList(l) {
+    return '<div class="about__list"><h2>' + l.title + '</h2><ul>' +
+      l.items.map(function (it) {
+        if (!Array.isArray(it)) return '<li>' + it + '</li>';
+        if (it[0] === "") return '<li class="group">' + it[1] + '</li>';
+        /* tredje element (valgfritt) = et merke/bilde vist i egen kolonne til høyre */
+        if (it[2]) {
+          return '<li class="pair pair--aside"><span>' + it[0] + '</span><span>' + it[1] + '</span><span class="pair__aside">' + it[2] + '</span></li>';
+        }
+        return '<li class="pair"><span>' + it[0] + '</span><span>' + it[1] + '</span></li>';
+      }).join("") +
+    '</ul></div>';
+  }
+
   function mountAbout() {
     var a = S.about;
 
-    var lists = a.lists.map(function (l) {
-      return '<div class="about__list"><h2>' + l.title + '</h2><ul>' +
-        l.items.map(function (it) {
-          if (!Array.isArray(it)) return '<li>' + it + '</li>';
-          if (it[0] === "") return '<li class="group">' + it[1] + '</li>';
-          return '<li class="pair"><span>' + it[0] + '</span><span>' + it[1] + '</span></li>';
-        }).join("") +
-      '</ul></div>';
-    }).join("");
+    var listBlocks = a.lists.map(function (l) {
+      return { pair: !!l.pair, html: renderAboutList(l) };
+    });
+
+    /* To etterfølgende lister merket "pair: true" i content/site.js vises
+       side om side i én rad, i stedet for stablet under hverandre. */
+    var lists = "";
+    for (var li = 0; li < listBlocks.length; li++) {
+      if (listBlocks[li].pair && listBlocks[li + 1] && listBlocks[li + 1].pair) {
+        lists += '<div class="about__list-pair">' + listBlocks[li].html + listBlocks[li + 1].html + '</div>';
+        li++;
+      } else {
+        lists += listBlocks[li].html;
+      }
+    }
 
     document.getElementById("main").innerHTML =
       '<section class="wrap about">' +
@@ -308,15 +366,17 @@
           '<div class="about__text">' +
             a.paragraphs.map(function (t) { return '<p>' + t + '</p>'; }).join("") +
             '<p class="label" style="padding-top:8px">' + a.contactNote + '</p>' +
+            '<div class="about__media about__media--inline about__media--desktop">' + shot(a.portrait, { eager: true, reveal: false }) + '</div>' +
+            (a.recognition ? '<div class="about__recognition">' + renderAboutList(a.recognition) + '</div>' : '') +
           '</div>' +
           '<div class="about__side">' +
             '<div class="about__media">' +
-              shot(a.portrait, { eager: true, reveal: false }) +
+              shot(a.second) +
             '</div>' +
             '<div class="about__lists">' + lists + '</div>' +
           '</div>' +
+          '<div class="about__media about__media--inline about__media--mobile">' + shot(a.portrait, { reveal: false }) + '</div>' +
         '</div>' +
-        '<div class="about__media">' + shot(a.second) + '</div>' +
       '</section>';
   }
 

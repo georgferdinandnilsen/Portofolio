@@ -34,8 +34,9 @@ const SITE = {
 
   /* ------------------------------------------------------------ forsiden -- */
   home: {
+    banner: "img/about/workshop.jpg",   /* bakgrunnsbildet i toppbanneret */
     statement: "GEORG<br>FERDINAND<br>NILSEN",
-    intro: "Industrial design student at AHO in Oslo, working with furniture, lighting and equipment. I’m drawn to contrast between materials, between weight and lightness, and to the joints where those differences have to resolve into something that works.",
+    intro: "Industrial design student at AHO in Oslo, with focus on honest construction. It starts with the insight, understanding what actually needs to be solved. What interests me most is designing the interactions, the ritual to the product, an interactive detail that is well thought through but never compromises the strength and durability of the piece.",
     workLabel: "Selected work",
     workYears: "2024 — 2026",
     availability: ""   /* liten linje under introen — tom = skjult */
@@ -46,6 +47,20 @@ const SITE = {
     title: "Who am I?",
     portrait: { src: "img/about/portrait.jpg", alt: "Portrett" },
     second:   { src: "img/about/workshop.jpg", alt: "På verkstedet" },
+
+    /* Vises rett under portrettet, i venstre kolonne. Samme format som
+       de andre listene: ["år", "tekst"], <br> for linjeskift, <span
+       class="muted"> for undertekst. */
+    recognition: {
+      title: "Recognition & Publications",
+      items: [
+        ["2025",
+          "<a href=\"tilt.html\" class=\"rec-title\">Tilt</a><br><span class=\"muted\">SIT Furniture Design Award<br>Winner, Stool category</span>",
+          "<a href=\"https://www.sitaward.com/winners/sit/2025/809/0/\" target=\"_blank\" rel=\"noopener\" class=\"rec-badge\"><img src=\"img/tilt/00-award.png\" alt=\"SIT Furniture Design Award, Winner 2025\" loading=\"lazy\" decoding=\"async\"></a>"],
+        ["2025", "<a href=\"bloom.html\" class=\"rec-title\">Bloom</a><br><span class=\"muted\">AHO Works Awards, Nominee, Industrial Design<br>AHO Works Awards, Nominee, Sustainability</span>"],
+        ["2025", "<a href=\"https://systemsorienteddesign.net/student-project-spotlight-%c2%b7-information-integrity/\" target=\"_blank\" rel=\"noopener\" class=\"rec-title\">Mixed Signals \u2197</a><br><span class=\"muted\">Semester project featured on systemsorienteddesign.net</span>"]
+      ]
+    },
 
     paragraphs: [
       "I’m based in Oslo, studying industrial design at AHO. I’m drawn to honest design, work that doesn’t hide behind unnecessary decoration, but lets the material and the construction speak for themselves.",
@@ -61,38 +76,50 @@ const SITE = {
       {
         title: "Education",
         items: [
-          ["2021 — 27", "Industrial Design (ongoing), AHO<br><span class=\"muted\">The Oslo School of Architecture and Design</span>"],
-          ["2015 — 18", "Media and Communication<br><span class=\"muted\">Akademiet Sundland in Drammen, general study competence</span>"]
+          ["2021 — now", "Integrated master in industrial design<br><span class=\"muted\">The Oslo School of Architecture and Design</span>"],
+          ["2015 — 2018", "Media and Communication<br><span class=\"muted\">Akademiet Sundland in Drammen, general study competence</span>"]
         ]
       },
       {
         title: "Employment",
         items: [
-          ["", "Hyre AS"],
+          ["", "AHO"],
+          ["2025 — now", "Workshop assistant<br><span class=\"muted\">Helping students in the wood, plastic and metal workshop in the evenings</span>"],
+
+          ["", "<a href=\"https://www.hyre.no/\" target=\"_blank\" rel=\"noopener\">Hyre AS</a>"],
           ["2022 — now", "Hardware Pre-Installation Technician"],
-          ["2023 — 24",  "Operations Consultant"],
-          ["2022 — 26",  "Customer Service"],
+          ["2023 — 2024",  "Operations Consultant"],
+          ["2022 — 2026",  "Customer Service"],
 
           ["", "Oslo Sportlager"],
-          ["2021 — 22", "Store Associate<br><span class=\"muted\">Part-time sales, clothing department</span>"],
+          ["2021 — 2022", "Store Associate<br><span class=\"muted\">Part-time sales, clothing department</span>"],
 
           ["", "Norwegian Armed Forces"],
-          ["2020 — 21", "Signals Soldier / Specialist<br><span class=\"muted\">Communications NCO, MP Company, Platoon 1, TMBN HRF</span>"],
-          ["2019 — 20", "Section Commander<br><span class=\"muted\">Signals squads, Artillery Battalion command post platoon</span>"],
-          ["2018 — 19", "National Service<br><span class=\"muted\">Conscript squad leader, signals squad, Artillery Battalion</span>"]
+          ["2020 — 2021", "Signals Soldier / Specialist<br><span class=\"muted\">Communications NCO, MP Company, Platoon 1, TMBN HRF</span>"],
+          ["2019 — 2020", "Section Commander<br><span class=\"muted\">Signals squads, Artillery Battalion command post platoon</span>"],
+          ["2018 — 2019", "National Service<br><span class=\"muted\">Conscript squad leader, signals squad, Artillery Battalion</span>"]
         ]
       },
       {
-        title: "Focus",
-        items: ["Furniture", "Lighting", "Equipment", "Materials & construction", "Prototyping"]
+        title: "Engagement",
+        items: [
+          ["", "AHO Running Club"],
+          ["2025 — now", "Founder<br><span class=\"muted\">A social meeting place for all AHO students, with planned runs and social events.</span><br><a href=\"https://www.instagram.com/ahorunningclub/?next=%2F\" target=\"_blank\" rel=\"noopener\" class=\"muted\">Instagram \u2197</a>"]
+        ]
       },
       {
-        title: "Skills and Tools",
-        items: ["Adobe Lightroom", "Adobe Photoshop", "Adobe InDesign", "Fusion 360", "Blender", "Figma", "Notion"]
+        title: "Skills",
+        pair: true,
+        items: ["3D Printing", "Laser Cutting", "Laminating Wood", "Making Molds", "Prototyping, scale and 1:1"]
+      },
+      {
+        title: "Tools",
+        pair: true,
+        items: ["Adobe Lightroom", "Adobe Photoshop", "Adobe InDesign", "Fusion 360", "Blender", "Figma", "Notion", "Claude / AI Tools"]
       }
     ],
 
-    contactNote: "Open for internships, collaborations and workshop work."
+    contactNote: "Open for internships and collaborations."
   },
 
   /* ------------------------------------------------------------ prosjekter --
@@ -114,14 +141,13 @@ const SITE = {
       year: "2024",
       category: "Furniture",
       cover: { src: "img/tilt/00-cover.jpg", alt: "Tilt, krakk i eik" },
+      rowBg: "img/tilt/04-seat.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
       meta: [
-        ["Type",      "Stool"],
-        ["Materials", "Whole oak: laminated legs and base (1mm strips), solid seat"],
-        ["Assembly",  "Self-assembled, screwed from the inside; stackable"],
-        ["Role",      "Concept, construction, prototyping"],
-        ["Context",   "Course project, AHO"],
-        ["Year",      "2024"],
-        ["Award",     "SIT Furniture Design Award, Winner 2025"]
+        ["Type",          "Stool"],
+        ["My Role",       "Concept, construction, prototyping"],
+        ["Collaboration", "Solo project"],
+        ["Assignment",    "Course project, AHO"],
+        ["Year",          "2024"]
       ],
       award: { src: "img/tilt/00-award.png", alt: "SIT Furniture Design Award, Winner 2025",
                href: "https://www.sitaward.com/winners/sit/2025/809/0/" },
@@ -165,11 +191,11 @@ const SITE = {
       category: "Lighting",
       cover: { src: "img/fokus/00-cover.jpg", alt: "Fokus, skrivebordslampe" },
       meta: [
-        ["Type",      "Desk lamp"],
-        ["Materials", "Aluminium, LED, painted prototype"],
-        ["Role",      "Concept, CMF, prototyping"],
-        ["Context",   "Course project with Glamox, AHO"],
-        ["Year",      "2024"]
+        ["Type",          "Desk lamp"],
+        ["My Role",       "Concept, CMF, prototyping"],
+        ["Collaboration", "Glamox"],
+        ["Assignment",    "Course project, AHO"],
+        ["Year",          "2024"]
       ],
       intro: "A desk lamp really only has to do two things well: put light where you are working, and stay where you put it. Fokus does both with one hinge, one arm and one weighted base.",
       blocks: [
@@ -206,29 +232,30 @@ const SITE = {
       year: "2025",
       category: "Furniture, public space",
       cover: { src: "img/bloom/00-cover.jpg", alt: "Bloom, utendørs sittemøbel" },
+      rowBg: "img/bloom/04-edge.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
       meta: [
-        ["Type",      "Outdoor seating for public space"],
-        ["Size",      "175 × 198 cm, 45 cm seat height"],
-        ["Materials", "Rolled steel plate, wood"],
-        ["Team",      "With <a href=\"https://tuftowik.com\" target=\"_blank\" rel=\"noopener\" class=\"link-u\">Vegard Tufto Wik</a>"],
-        ["Context",   "12-week course project with Vestre, AHO"],
-        ["Year",      "2025"]
+        ["Type",          "Outdoor seating for public space"],
+        ["My Role",       "Concept, sketching, prototyping"],
+        ["Collaboration", "<a href=\"https://tuftowik.com\" target=\"_blank\" rel=\"noopener\" class=\"link-u\">Vegard Tufto Wik</a>"],
+        ["Assignment",    "12-week course project with Vestre, AHO"],
+        ["Year",          "2025"]
       ],
       intro: "Bloom is a new type of park and street furniture, designed for young people who do not necessarily find their place in the skatepark, on the football pitch or in the ball court. With its open form and social function, Bloom can help create new and better meeting places, spaces for informal encounters where people meet on equal terms. The furniture is made for presence and togetherness, a place for dialogue.",
       blocks: [
         { type: "image", src: "img/bloom/01-hero.jpg", alt: "Bloom i bruk på en terrasse" },
 
-        { type: "text", heading: "Observations",
-          body: "Young people and young adults often seek out informal, spatial structures such as stairs, walls or abstract forms when they gather in groups, rather than traditional benches. This suggests that existing furniture in public space does little to support this group’s need for social interaction, flexibility and community. Conventional benches invite one-directional sitting and short stays, and are often experienced as uninviting for larger groups. The drawings are of observations made at Youngstorget in Oslo, on a sunny day in March. One clear trend we noticed was that people largely chose to sit on top of the large, round stone benches there, rather than the many traditional benches that also stand there." },
-
-        { type: "image", src: "img/bloom/06-drawings.png", bare: true,
-          alt: "Tegninger fra observasjonene og av det valgte forslaget" },
+        { type: "split", heading: "Observations",
+          body: "Young people and young adults often seek out informal, spatial structures such as stairs, walls or abstract forms when they gather in groups, rather than traditional benches. This suggests that existing furniture in public space does little to support this group’s need for social interaction, flexibility and community. Conventional benches invite one-directional sitting and short stays, and are often experienced as uninviting for larger groups. The drawings are of observations made at Youngstorget in Oslo, on a sunny day in March. One clear trend we noticed was that people largely chose to sit on top of the large, round stone benches there, rather than the many traditional benches that also stand there.",
+          image: { src: "img/bloom/06-drawings-observations.png", bare: true,
+            alt: "Tegninger fra observasjonene og av det valgte forslaget" } },
 
         { type: "text", heading: "Places for young people",
           body: "What we observed is supported by the reports Making Space for Girls (2024) and Parkwatch Report (2023), which point to how young people, and girls in particular, often do not experience public space as accessible or relevant to their needs. The lack of places that make room for social interaction with conversation as the main activity also comes across clearly in Parkwatch Report (2023). The report comes from a study that counted different types of facilities for young people in parks in the UK, and who used them. What emerged was that the vast majority of the facilities that existed were ball courts, skateparks and similar, and the vast majority of those using them were boys." },
 
-        { type: "text", heading: "Sketch process",
-          body: "Bloom began with an idea of investigating whether rolled steel plate could be used as a form-giving production method. The process started with a simple, quick sketch, which was gradually developed through a series of thumbnail sketches, more precise drawings and hand-drawn renderings. The work was iterative, with a deliberate increase in the level of detail for each round, and with a focus on exploring as wide a space of possibilities as possible. Different variations in form and proportion were tested in simplified silhouettes, up to the final hand drawing where the expression began to take shape." },
+        { type: "split", heading: "Sketch process",
+          body: "Bloom began with an idea of investigating whether rolled steel plate could be used as a form-giving production method. The process started with a simple, quick sketch, which was gradually developed through a series of thumbnail sketches, more precise drawings and hand-drawn renderings. The work was iterative, with a deliberate increase in the level of detail for each round, and with a focus on exploring as wide a space of possibilities as possible. Different variations in form and proportion were tested in simplified silhouettes, up to the final hand drawing where the expression began to take shape.",
+          image: { src: "img/bloom/06-drawings-sketch.png", bare: true,
+            alt: "Mål og 3D-visualisering av Bloom" } },
 
         { type: "duo", images: [
           { src: "img/bloom/02-grass.jpg",  alt: "Bloom på gresset" },
@@ -267,12 +294,13 @@ const SITE = {
       year: "2026",
       category: "Mobility",
       cover: { src: "img/mylo/00-cover.jpg", alt: "Mylo, konseptkjøretøy" },
+      rowBg: "img/mylo/05-seat.jpg",   /* bakgrunnsbildet i Index-raden ved hover */
       meta: [
-        ["Type",      "Concept vehicle, shared mobility"],
-        ["Materials", "3D model, rendering"],
-        ["Role",      "Concept, exterior and interior design"],
-        ["Context",   "Master project with Ruter, AHO"],
-        ["Year",      "2026"]
+        ["Type",          "Concept vehicle, shared mobility"],
+        ["My Role",       "Concept, exterior and interior design"],
+        ["Collaboration", "Solo project"],
+        ["Assignment",    "Master project with Ruter, AHO"],
+        ["Year",          "2026"]
       ],
       intro: "Shared city vehicles are rented, not owned, which changes what they have to do: they are entered quickly, by people who have never sat in one before, and they spend most of the day parked in public view.",
       blocks: [
